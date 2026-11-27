@@ -1,0 +1,15 @@
+sku,product_name,warehouse_location,on_hand,reserved,available_atp,restock_lead_time_days,status
+CS-C1000-24T,Switch Cisco Catalyst 1000 24-Port,Kho Tổng Hà Nội,35,10,25,7,Đủ tồn kho
+CS-C9200-24P,Switch PoE Cisco Catalyst 9200 24-Port,Kho Tổng Hà Nội,28,4,24,10,Đủ tồn kho
+CS-C3850-24T,Switch Core Cisco Catalyst 3850 24-Port,Kho Đà Nẵng,8,3,5,12,Cảnh báo thiếu hàng
+CS-C9300-24T,Switch Cisco Catalyst 9300 24-Port Data,Kho Tổng Hà Nội,20,2,18,5,Đủ tồn kho (Sẵn sàng thay thế)
+SV-DELL-R450,Máy chủ Dell PowerEdge R450,Kho HCM,10,5,5,14,Đủ tồn kho
+SV-DELL-R750,Máy chủ Dell PowerEdge R750,Kho HCM,12,4,8,14,Đủ tồn kho
+SV-HPE-DL380,Máy chủ HPE ProLiant DL380 Gen10,Kho Tổng Hà Nội,6,2,4,14,Đủ tồn kho
+WF-ARUBA-505,Bộ phát Wifi Aruba AP-505,Kho HCM,45,15,30,5,Đủ tồn kho
+WF-ARUBA-515,Bộ phát Wifi Aruba AP-515,Kho Tổng Hà Nội,60,12,48,7,Đủ tồn kho
+FW-FG-60F,Tường lửa Fortinet FortiGate 60F,Kho Tổng Hà Nội,15,5,10,7,Đủ tồn kho
+FW-FG-100F,Tường lửa Fortinet FortiGate 100F,Kho HCM,8,2,6,10,Đủ tồn kho
+PC-HP-Z2G9,Máy trạm HP Z2 Tower G9 Workstation,Kho Tổng Hà Nội,40,10,30,7,Đủ tồn kho
+UPS-APC-3KVA,Bộ lưu điện APC Smart-UPS 3000VA,Kho Tổng Hà Nội,16,4,12,5,Đủ tồn kho
+

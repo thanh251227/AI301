@@ -1,0 +1,7 @@
+rule_id,min_discount_pct,max_discount_pct,approval_level,approver_role,conditions,sla_hours
+POL-01,0.0,8.0,Cấp 1,Nhân viên Kinh doanh (NVKD),Tự động duyệt khi tồn kho đủ và đơn hàng trong danh mục chuẩn,1
+POL-02,8.01,15.0,Cấp 2,Trưởng phòng Kinh doanh (TPKD),Yêu cầu giải trình biên lợi nhuận gộp >= 18% hoặc khách hàng ký hợp đồng khung,4
+POL-03,15.01,25.0,Cấp 3,Ban Giám đốc (BOD),Áp dụng dự án trọng điểm cấp chiến lược hoặc khách hàng Enterprise đối tác Vàng,8
+POL-04,0.0,100.0,Thiếu thông tin,NVKD Follow-up,Khi thiếu ngân sách hoặc thiếu thời hạn bàn giao -> Chuyển NVKD gửi email làm rõ,2
+POL-05,0.0,100.0,Xung đột tồn kho,Bộ phận Vận hành + TPKD,Khi số lượng vượt tồn khả dụng hoặc thời hạn ngắn hơn SLA nhập hàng,2
+

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh An Company - AI Agent B2B & Phân Tích Quản Trị</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- SheetJS & Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- ================= AMBIENT BACKGROUND GLOW ================= -->
+  <div class="ambient-glow">
+    <div class="ambient-blob ambient-blob-1"></div>
+    <div class="ambient-blob ambient-blob-2"></div>
+    <div class="ambient-blob ambient-blob-3"></div>
+  </div>
+
+  <!-- ================= FIXED HEADER ================= -->
+  <header>
+    <div class="app-container header-inner">
+      <div class="brand-box" onclick="goToScreen(0)">
+        <div class="brand-avatar">MA</div>
+        <div class="brand-text">
+          <h1>MINH AN COMPANY <span class="tag-badge tag-success">AI Agent B2B</span></h1>
+          <p>Hệ thống Tự động hóa Dữ liệu, Báo giá & Phân tích Quản trị</p>
+        </div>
+      </div>
+
+      <!-- Stepper 1 -> 5 -->
+      <nav class="header-stepper" id="headerStepper">
+        <button class="step-btn" id="stepNav1" onclick="navStepClick(1)">
+          <span class="bubble">1</span>
+          <span>Nạp File</span>
+        </button>
+        <span class="step-arrow">→</span>
+
+        <button class="step-btn" id="stepNav2" onclick="navStepClick(2)">
+          <span class="bubble">2</span>
+          <span>Làm Sạch</span>
+        </button>
+        <span class="step-arrow">→</span>
+
+        <button class="step-btn" id="stepNav3" onclick="navStepClick(3)">
+          <span class="bubble">3</span>
+          <span>Báo Giá</span>
+        </button>
+        <span class="step-arrow">→</span>
+
+        <button class="step-btn" id="stepNav4" onclick="navStepClick(4)">
+          <span class="bubble">4</span>
+          <span>Dashboard</span>
+        </button>
+        <span class="step-arrow">→</span>
+
+        <button class="step-btn" id="stepNav5" onclick="navStepClick(5)">
+          <span class="bubble">5</span>
+          <span>Xuất File</span>
+        </button>
+      </nav>
+
+      <!-- Status & Quick Reset -->
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="status-pill" id="headerStatusPill">
+          <span class="pulse-dot" id="headerPulseDot"></span>
+          <span id="headerDataStatus">Chưa nạp dữ liệu</span>
+        </div>
+        <button id="btnTopReset" onclick="resetAll()" class="btn-secondary hidden" style="font-size: 0.72rem; padding: 0.3rem 0.65rem; color: var(--rose); border-color: var(--rose-border);">
+          🔄 Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MULTI-SCREEN WIZARD VIEWPORT (100vh) ================= -->
+  <main class="wizard-main">
+    <div class="app-container" style="flex: 1; display: flex; flex-direction: column;">
+
+      <!-- ========================================================
+           SCREEN 0: TRANG GIỚI THIỆU (HERO LANDING SCREEN)
+      ======================================================== -->
+      <section class="screen-view active" id="screen-hero">
+        <div class="hero-wrapper">
+          <div class="hero-pill">
+            <span>⚡ HỆ THỐNG XỬ LÝ DỮ LIỆU & BÁO GIÁ THÔNG MINH B2B</span>
+          </div>
+
+          <h1 class="hero-title">
+            Tự Động Hóa Xử Lý Dữ Liệu &<br><span>Báo Giá Thông Minh B2B</span>
+          </h1>
+
+          <p class="hero-desc">
+            Chuyển đổi dữ liệu thô từ Excel/CSV thành báo giá chuyên nghiệp, Dashboard phân tích quản trị trực quan và giải pháp tăng trưởng doanh thu chỉ trong 5 bước tuần tự.
+          </p>
+
+          <!-- 3 Glassmorphism Feature Cards -->
+          <div class="hero-cards-grid">
+            <div class="glass-card">
+              <div class="icon-box" style="background: var(--emerald-bg); color: var(--emerald);">🔒</div>
+              <h3>100% Dữ Liệu Thực</h3>
+              <p>Bảo mật tuyệt đối và bắt đầu từ trạng thái sạch. Không dùng số liệu giả, chỉ khởi tạo khi bạn nạp file.</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="icon-box" style="background: var(--blue-bg); color: var(--blue);">⚡</div>
+              <h3>Báo Giá Tự Động</h3>
+              <p>Trích xuất danh mục, tính toán chiết khấu, thuế VAT và thẩm quyền phê duyệt tức thì theo thời gian thực.</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="icon-box" style="background: var(--amber-bg); color: var(--amber);">📊</div>
+              <h3>Dashboard & AI Insights</h3>
+              <p>Phân tích nguyên lý Pareto 80/20, phát hiện rủi ro và tự động đề xuất 3 nhóm giải pháp tối ưu doanh thu.</p>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <button onclick="goToScreen(1)" class="btn-cta-glow">
+            <span>Bắt đầu làm việc ngay</span>
+            <span style="font-size: 1.25rem;">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 1: TRANG BƯỚC 1 - NẠP FILE DỮ LIỆU ĐẦU VÀO
+      ======================================================== -->
+      <section class="screen-view" id="screen-step1">
+        <div class="wizard-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-card);">
+            <div>
+              <h2 style="font-size: 1.15rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="tag-badge tag-success">Bước 1</span> NẠP FILE DỮ LIỆU ĐẦU VÀO
+              </h2>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                Định dạng hỗ trợ: CSV, Excel (.xlsx, .xls), JSON, TXT
+              </p>
+            </div>
+            <span class="tag-badge tag-blue">100% Client-side Processing</span>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="drop-box" id="dropZone">
+            <div class="floating-icon">📁</div>
+            <strong style="font-size: 1.1rem; color: #fff; display: block; margin-bottom: 0.35rem;">
+              Kéo thả file vào đây hoặc bấm để chọn file từ máy tính
+            </strong>
+            <p style="font-size: 0.8rem; color: var(--text-muted); max-width: 460px; margin: 0 auto 1.25rem;">
+              Hệ thống sẽ tự động đọc, kiểm tra làm sạch và chuẩn bị dữ liệu cho quy trình báo giá & phân tích.
+            </p>
+
+            <div style="display: flex; justify-content: center; align-items: center; gap: 0.75rem; max-width: 500px; margin: 0 auto;" onclick="event.stopPropagation();">
+              <input type="file" id="masterFileInput" accept=".csv, .xlsx, .xls, .json, .txt"
+                style="flex: 1; font-size: 0.78rem; color: var(--text-muted); background: var(--bg-main); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-card);">
+              <button onclick="handleFileUpload()" class="btn-primary" style="white-space: nowrap;">
+                ⚡ Nạp & Phân Tích
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State Alert inside Step 1 -->
+          <div id="step1EmptyNotice" style="margin-top: 1.25rem; padding: 1.25rem; background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 12px; display: flex; align-items: center; gap: 1rem;">
+            <div style="font-size: 1.6rem;">📭</div>
+            <div>
+              <strong style="font-size: 0.85rem; color: #fff; display: block;">Chưa có dữ liệu nào trong hệ thống</strong>
+              <p style="font-size: 0.75rem; color: var(--text-muted);">
+                Trạng thái hiện tại: Trống hoàn toàn. Vui lòng nạp file để mở khóa nút Tiếp tục sang Bước 2.
+              </p>
+            </div>
+          </div>
+
+          <!-- File Uploaded Info Card (Appears after file is parsed) -->
+          <div id="step1SuccessCard" class="hidden" style="margin-top: 1.25rem; padding: 1.25rem; background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 0.85rem;">
+              <div style="font-size: 1.75rem;">✅</div>
+              <div>
+                <strong id="step1FileName" style="font-size: 0.95rem; color: #fff; display: block;">file.csv</strong>
+                <span id="step1FileMeta" style="font-size: 0.75rem; color: var(--emerald);">0 dòng hợp lệ | 0 cột nhận diện</span>
+              </div>
+            </div>
+            <span class="tag-badge tag-success">Sẵn sàng phân tích</span>
+          </div>
+
+          <!-- Optional Inquiry Input -->
+          <div style="margin-top: 1.25rem;">
+            <details>
+              <summary style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); cursor: pointer; user-select: none;">
+                ▶ (Tùy chọn) Dán nội dung Email / Yêu cầu báo giá của khách hàng ▼
+              </summary>
+              <div style="margin-top: 0.75rem;">
+                <textarea id="rawInput" class="clean-textarea"
+                  placeholder="Ví dụ: Công ty Tân Việt cần báo giá 10 Switch Cisco Catalyst 1000 24-Port và 5 Server Dell PowerEdge R450, ngân sách dự kiến 500 triệu, cần giao hàng gấp trong 5 ngày, đề xuất chiết khấu 7%..."></textarea>
+                <p style="font-size: 0.72rem; color: var(--text-sub); margin-top: 0.35rem;">
+                  💡 Gợi ý: Nếu có nội dung email, hệ thống sẽ lọc đúng các mặt hàng khách hỏi để đưa vào Báo giá ở Bước 3.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Nav Footer -->
+          <div class="wizard-nav-footer">
+            <button onclick="goToScreen(0)" class="btn-secondary">
+              ← Trang Giới Thiệu
+            </button>
+            <button id="btnNextStep1" onclick="goToScreen(2)" class="btn-primary" disabled>
+              Tiếp tục sang Bước 2 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 2: TRANG BƯỚC 2 - KIỂM TRA & LÀM SẠCH DỮ LIỆU
+      ======================================================== -->
+      <section class="screen-view" id="screen-step2">
+        <div class="wizard-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-card);">
+            <div>
+              <h2 style="font-size: 1.15rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="tag-badge tag-success">Bước 2</span> KIỂM TRA & LÀM SẠCH DỮ LIỆU
+              </h2>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                Đọc dữ liệu trực tiếp bằng SheetJS và tự động loại bỏ các dòng trống
+              </p>
+            </div>
+            <span class="tag-badge tag-success">✓ Dữ liệu hợp lệ</span>
+          </div>
+
+          <!-- 4 Stats Cards with Count-up -->
+          <div class="kpi-row" style="margin-bottom: 1rem;">
+            <div class="kpi-box">
+              <span class="kpi-label">Tên File Nạp:</span>
+              <strong id="statFileName" style="font-size: 0.95rem; color: var(--emerald); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">file.csv</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Tổng Dòng Hợp Lệ:</span>
+              <strong id="statValidRows" class="kpi-value" style="color: #fff;">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Số Cột Nhận Diện:</span>
+              <strong id="statColCount" class="kpi-value" style="color: var(--blue);">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Dòng Trống Đã Lọc:</span>
+              <strong id="statEmptyRemoved" class="kpi-value" style="color: var(--amber);">0</strong>
+            </div>
+          </div>
+
+          <!-- Column Badges -->
+          <div style="background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1rem;">
+            <span class="kpi-label" style="margin-bottom: 0.4rem;">Cột phát hiện được:</span>
+            <div id="columnBadgesContainer" style="display: flex; flex-wrap: wrap; gap: 0.4rem;"></div>
+          </div>
+
+          <!-- Preview Table (Top 5-10 rows) -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="font-size: 0.82rem; color: #fff;">📋 Xem Trước 10 Dòng Đầu Tiên:</strong>
+            <input type="text" id="tableSearch" onkeyup="filterTable()" placeholder="🔍 Lọc nhanh bất kỳ ô nào..."
+              style="background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 6px; padding: 4px 8px; color: #fff; font-size: 0.72rem; width: 180px; outline: none;">
+          </div>
+
+          <div class="table-wrapper" id="tableContainer" style="max-height: 240px; overflow-y: auto;"></div>
+
+          <!-- Nav Footer -->
+          <div class="wizard-nav-footer">
+            <button onclick="goToScreen(1)" class="btn-secondary">
+              ← Quay lại Bước 1
+            </button>
+            <button onclick="goToScreen(3)" class="btn-primary">
+              Xác nhận & Lập báo giá (Bước 3) →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 3: TRANG BƯỚC 3 - LẬP BẢNG BÁO GIÁ B2B TỰ ĐỘNG
+      ======================================================== -->
+      <section class="screen-view" id="screen-step3">
+        <div class="wizard-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-card);">
+            <div>
+              <h2 style="font-size: 1.15rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="tag-badge tag-success">Bước 3</span> LẬP BẢNG BÁO GIÁ B2B TỰ ĐỘNG
+              </h2>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                Chỉnh sửa trực tiếp Số lượng, Đơn giá, Chiết khấu %, VAT % ngay trên bảng — tổng tiền tự động tính toán lại
+              </p>
+            </div>
+            <button onclick="addQuoteRow()" class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.85rem;">
+              ➕ Thêm Sản Phẩm
+            </button>
+          </div>
+
+          <!-- Editable Table -->
+          <div class="table-wrapper" style="max-height: 260px; overflow-y: auto;">
+            <table class="clean-table" id="quoteTable">
+              <thead>
+                <tr>
+                  <th style="width: 35px; text-align: center;">STT</th>
+                  <th style="width: 120px;">Mã Hàng (SKU)</th>
+                  <th>Tên Sản Phẩm / Dịch Vụ</th>
+                  <th style="width: 80px; text-align: right;">Số Lượng</th>
+                  <th style="width: 120px; text-align: right;">Đơn Giá (VNĐ)</th>
+                  <th style="width: 85px; text-align: right;">Chiết Khấu %</th>
+                  <th style="width: 75px; text-align: right;">Thuế VAT %</th>
+                  <th style="width: 130px; text-align: right;">Thành Tiền (VNĐ)</th>
+                  <th style="width: 110px; text-align: center;">Tình Trạng</th>
+                  <th style="width: 45px; text-align: center;" class="no-print">Xóa</th>
+                </tr>
+              </thead>
+              <tbody id="quoteTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Quotation Summary Bar -->
+          <div style="background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 12px; padding: 1rem 1.25rem; margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;">
+              <div>
+                <span class="kpi-label">Tổng Niêm Yết:</span>
+                <strong id="quoteSubtotal" style="font-size: 0.95rem; color: #fff;">0 đ</strong>
+              </div>
+              <div>
+                <span class="kpi-label">Tổng Chiết Khấu:</span>
+                <strong id="quoteDiscountTotal" style="font-size: 0.95rem; color: var(--amber);">0 đ</strong>
+              </div>
+              <div>
+                <span class="kpi-label">Tiền Thuế VAT:</span>
+                <strong id="quoteVatTotal" style="font-size: 0.95rem; color: var(--blue);">0 đ</strong>
+              </div>
+              <div>
+                <span class="kpi-label">Thẩm Quyền Duyệt:</span>
+                <span id="quoteApprovalBadge" class="tag-badge tag-success">Cấp 1 - NVKD Tự Quyết (≤8%)</span>
+              </div>
+            </div>
+
+            <div style="text-align: right;">
+              <span class="kpi-label" style="font-size: 0.75rem; text-transform: uppercase;">TỔNG GIÁ TRỊ BÁO GIÁ:</span>
+              <strong id="quoteFinalTotal" style="font-size: 1.5rem; color: var(--emerald); display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
+                0 đ
+              </strong>
+            </div>
+          </div>
+
+          <!-- Nav Footer -->
+          <div class="wizard-nav-footer">
+            <button onclick="goToScreen(2)" class="btn-secondary">
+              ← Quay lại Bước 2
+            </button>
+            <button onclick="goToScreen(4)" class="btn-primary">
+              Hoàn tất báo giá & Xem Dashboard phân tích (Bước 4) →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 4: TRANG BƯỚC 4 - DASHBOARD BÁO CÁO & PHÂN TÍCH
+      ======================================================== -->
+      <section class="screen-view" id="screen-step4">
+        <div class="wizard-card" style="overflow-y: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-card);">
+            <div>
+              <h2 style="font-size: 1.15rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                <span class="tag-badge tag-purple">Bước 4</span> DASHBOARD BÁO CÁO, PHÂN TÍCH & ĐỀ XUẤT GIẢI PHÁP
+              </h2>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                Bao gồm 3 khối: Dashboard trực quan (Chart.js), Phân tích chuyên sâu 80/20 và Đề xuất giải pháp hành động
+              </p>
+            </div>
+            <span class="tag-badge tag-success">Tính toán động 100%</span>
+          </div>
+
+          <!-- ================= KHỐI 1: DASHBOARD TRỰC QUAN ================= -->
+          <div style="margin-bottom: 1.5rem;">
+            <strong style="font-size: 0.85rem; color: #fff; display: block; margin-bottom: 0.75rem;">
+              📊 1. Khối Dashboard Trực Quan (Chart.js)
+            </strong>
+
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <span class="kpi-label">Tổng Giá Trị Báo Giá:</span>
+                <strong class="kpi-value" id="kpiDashTotal" style="color: var(--emerald);">0 đ</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Tổng Số Lượng:</span>
+                <strong class="kpi-value" id="kpiDashQty" style="color: var(--blue);">0 chiếc</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Giá Trị Trung Bình / Mặt Hàng:</span>
+                <strong class="kpi-value" id="kpiDashAvg" style="color: var(--amber);">0 đ</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Tỷ Trọng Chiết Khấu Bình Quân:</span>
+                <strong class="kpi-value" id="kpiDashDiscountRate" style="color: var(--purple);">0%</strong>
+              </div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="chart-card">
+                <div class="chart-header">
+                  <strong style="font-size: 0.82rem; color: #fff;">Top Sản Phẩm Chiếm Giá Trị Cao Nhất</strong>
+                  <span class="tag-badge tag-blue" style="font-size: 0.65rem;">Cột so sánh</span>
+                </div>
+                <div class="chart-canvas-wrapper">
+                  <canvas id="canvasBarChart"></canvas>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-header">
+                  <strong style="font-size: 0.82rem; color: #fff;">Cơ Cấu Tỷ Trọng Doanh Thu (%)</strong>
+                  <span class="tag-badge tag-success" style="font-size: 0.65rem;">Donut %</span>
+                </div>
+                <div class="chart-canvas-wrapper">
+                  <canvas id="canvasPieChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= KHỐI 2: PHÂN TÍCH CHUYÊN SÂU (AI INSIGHTS) ================= -->
+          <div style="margin-bottom: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-card);">
+            <strong style="font-size: 0.85rem; color: #fff; display: block; margin-bottom: 0.75rem;">
+              🧠 2. Khối Phân Tích Chuyên Sâu (AI Insights)
+            </strong>
+
+            <div class="insight-box">
+              <div class="insight-item">
+                <div class="insight-icon" style="background: var(--emerald-bg); color: var(--emerald);">🎯</div>
+                <div style="flex: 1;">
+                  <strong style="color: #fff; font-size: 0.82rem; display: block; margin-bottom: 0.2rem;">
+                    Phân tích Mặt hàng Chủ lực (Nguyên lý Pareto 80/20)
+                  </strong>
+                  <p id="insightPareto" style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;"></p>
+                </div>
+              </div>
+
+              <div class="insight-item">
+                <div class="insight-icon" style="background: var(--amber-bg); color: var(--amber);">⚠️</div>
+                <div style="flex: 1;">
+                  <strong style="color: #fff; font-size: 0.82rem; display: block; margin-bottom: 0.2rem;">
+                    Mặt hàng Tỷ trọng Nhỏ & Cảnh báo Biên Lợi Nhuận / Tồn Đọng
+                  </strong>
+                  <p id="insightLowMargin" style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;"></p>
+                </div>
+              </div>
+
+              <div class="insight-item">
+                <div class="insight-icon" style="background: var(--blue-bg); color: var(--blue);">📈</div>
+                <div style="flex: 1;">
+                  <strong style="color: #fff; font-size: 0.82rem; display: block; margin-bottom: 0.2rem;">
+                    Phân tích Biến động Số lượng & Đơn giá
+                  </strong>
+                  <p id="insightPriceVariance" style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;"></p>
+                </div>
+              </div>
+
+              <div class="insight-item">
+                <div class="insight-icon" style="background: var(--purple-bg); color: var(--purple);">🤖</div>
+                <div style="flex: 1;">
+                  <strong style="color: #fff; font-size: 0.82rem; display: block; margin-bottom: 0.2rem;">
+                    Đánh giá Cơ hội Chốt Đơn & Mức độ Khả thi (Minh An AI Advisor)
+                  </strong>
+                  <p id="insightAiAdvisor" style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= KHỐI 3: ĐỀ XUẤT GIẢI PHÁP CHO DOANH NGHIỆP ================= -->
+          <div style="padding-top: 1.25rem; border-top: 1px solid var(--border-card);">
+            <strong style="font-size: 0.85rem; color: #fff; display: block; margin-bottom: 0.75rem;">
+              💡 3. Khối Đề Xuất Giải Pháp Cho Doanh Nghiệp (Actionable Recommendations)
+            </strong>
+
+            <div class="rec-grid">
+              <div class="rec-card rec-sales">
+                <div class="rec-header">
+                  <span style="font-size: 1.25rem;">💰</span>
+                  <h4>1. Tối Ưu Doanh Thu & Bán Kèm</h4>
+                </div>
+                <ul class="rec-list" id="recSalesList"></ul>
+              </div>
+
+              <div class="rec-card rec-ops">
+                <div class="rec-header">
+                  <span style="font-size: 1.25rem;">📦</span>
+                  <h4>2. Tối Ưu Vận Hành & Nguồn Hàng</h4>
+                </div>
+                <ul class="rec-list" id="recOpsList"></ul>
+              </div>
+
+              <div class="rec-card rec-risk">
+                <div class="rec-header">
+                  <span style="font-size: 1.25rem;">🛡️</span>
+                  <h4>3. Quản Trị Rủi Ro & Lợi Nhuận</h4>
+                </div>
+                <ul class="rec-list" id="recRiskList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nav Footer -->
+          <div class="wizard-nav-footer">
+            <button onclick="goToScreen(3)" class="btn-secondary">
+              ← Quay lại Bước 3
+            </button>
+            <button onclick="goToScreen(5)" class="btn-primary">
+              Sang trang Xuất báo cáo (Bước 5) →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SCREEN 5: TRANG BƯỚC 5 - XUẤT BÁO CÁO & HOÀN TẤT
+      ======================================================== -->
+      <section class="screen-view" id="screen-step5">
+        <div class="wizard-card" style="text-align: center; justify-content: center; padding: 3rem 1.5rem; max-width: 860px; margin: 0 auto; width: 100%;">
+          
+          <!-- Animated Checkmark Box -->
+          <div class="success-checkmark-box">✓</div>
+
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 0.35rem;">
+            Xử Lý Dữ Liệu & Phân Tích Báo Giá Hoàn Tất!
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 1.75rem; line-height: 1.6;">
+            Toàn bộ bảng báo giá B2B, dashboard biểu đồ trực quan, phân tích quản trị 80/20 và khuyến nghị chiến lược đã được hoàn thành sẵn sàng để xuất bản.
+          </p>
+
+          <!-- Quick Summary Badges -->
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            <div style="background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 12px; padding: 0.75rem 1.25rem; min-width: 160px;">
+              <span class="kpi-label">Tổng Giá Trị:</span>
+              <strong id="step5FinalTotal" style="font-size: 1.15rem; color: var(--emerald);">0 đ</strong>
+            </div>
+            <div style="background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 12px; padding: 0.75rem 1.25rem; min-width: 160px;">
+              <span class="kpi-label">Số Mặt Hàng:</span>
+              <strong id="step5ItemsCount" style="font-size: 1.15rem; color: var(--blue);">0 mã</strong>
+            </div>
+            <div style="background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: 12px; padding: 0.75rem 1.25rem; min-width: 160px;">
+              <span class="kpi-label">Tiến Độ Cam Kết:</span>
+              <strong style="font-size: 1.15rem; color: var(--amber);">03 - 05 Ngày</strong>
+            </div>
+          </div>
+
+          <!-- Professional Action Buttons -->
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem;">
+            <button onclick="exportComprehensiveExcel()" class="btn-primary" style="padding: 0.9rem 1.8rem; font-size: 0.9rem;">
+              📥 Tải Xuống Trọn Bộ Excel (.xlsx)
+            </button>
+            <button onclick="printFullReport()" class="btn-amber" style="padding: 0.9rem 1.8rem; font-size: 0.9rem;">
+              🖨️ Xuất PDF / In Báo Cáo
+            </button>
+            <button onclick="copyManagementReport()" class="btn-secondary" style="padding: 0.9rem 1.6rem; font-size: 0.9rem;">
+              📋 Sao Chép Tóm Tắt Gửi Khách
+            </button>
+          </div>
+
+          <!-- Reset Button -->
+          <div style="border-top: 1px solid var(--border-card); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <button onclick="goToScreen(4)" class="btn-secondary">
+              ← Quay lại Bước 4
+            </button>
+            <button onclick="resetAll()" class="btn-secondary" style="color: var(--rose); border-color: var(--rose-border);">
+              🔄 Tạo Phiên Làm Việc Mới (Reset)
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="app-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <span>Công ty Cổ phần Công nghệ Minh An © 2026 | Hệ thống AI Agent B2B & Phân Tích Quản Trị</span>
+      <span>Đang chạy trực tiếp: <strong style="color: var(--emerald);">http://localhost:3000</strong></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+sku,name,category,unit_price,standard_lead_time_days,unit
+CS-C1000-24T,Switch Cisco Catalyst 1000 24-Port Gigabit,Thiết bị mạng,14500000,3,Chiếc
+CS-C9200-24P,Switch PoE Cisco Catalyst 9200 24-Port PoE+,Thiết bị mạng,38000000,5,Chiếc
+CS-C3850-24T,Switch Core Cisco Catalyst 3850 24-Port Data,Thiết bị mạng,62000000,12,Chiếc
+CS-C9300-24T,Switch Cisco Catalyst 9300 24-Port Data,Thiết bị mạng,65000000,3,Chiếc
+SV-DELL-R450,Máy chủ Dell PowerEdge R450 Xeon Silver,Máy chủ Server,78000000,5,Bộ
+SV-DELL-R750,Máy chủ Dell PowerEdge R750 2x Xeon Gold,Máy chủ Server,142000000,7,Bộ
+SV-HPE-DL380,Máy chủ HPE ProLiant DL380 Gen10 Plus,Máy chủ Server,135000000,7,Bộ
+WF-ARUBA-505,Bộ phát Wifi Aruba AP-505 Unified Campus AP,Thiết bị Wifi,6800000,2,Chiếc
+WF-ARUBA-515,Bộ phát Wifi Aruba AP-515 High Performance,Thiết bị Wifi,11500000,3,Chiếc
+FW-FG-60F,Tường lửa Fortinet FortiGate 60F Hardware Plus,Bảo mật Firewall,18500000,3,Thiết bị
+FW-FG-100F,Tường lửa Fortinet FortiGate 100F Enterprise,Bảo mật Firewall,54000000,5,Thiết bị
+PC-HP-Z2G9,Máy trạm HP Z2 Tower G9 Workstation i7,Máy trạm Workstation,32500000,4,Bộ
+UPS-APC-3KVA,Bộ lưu điện APC Smart-UPS RT 3000VA On-Line,Nguồn dự phòng,28000000,3,Chiếc
+
